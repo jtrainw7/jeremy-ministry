@@ -314,6 +314,87 @@
     max-width:56ch;
   }
 
+  /* ---------- STATS ---------- */
+
+  .stats{
+    padding:60px 0 16px;
+  }
+
+  .stats-kicker{
+    font-size:13px;
+    font-weight:600;
+    letter-spacing:0.02em;
+    text-transform:uppercase;
+    color:var(--gold-deep);
+    margin-bottom:10px;
+  }
+
+  .stats h2{
+    font-size:clamp(1.6rem, 4.5vw, 2.1rem);
+    line-height:1.2;
+    max-width:18ch;
+    margin-bottom:16px;
+  }
+
+  .stats-intro{
+    color:var(--slate);
+    max-width:56ch;
+  }
+
+  .stat-panel{
+    background:var(--paper-2);
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:36px 28px;
+    margin-top:12px;
+  }
+
+  .stat-group{
+    margin-bottom:36px;
+  }
+
+  .stat-group:last-child{
+    margin-bottom:0;
+  }
+
+  .stat-group-label{
+    font-size:13px;
+    font-weight:600;
+    letter-spacing:0.02em;
+    text-transform:uppercase;
+    color:var(--brick);
+    margin-bottom:18px;
+  }
+
+  .stat-grid{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:22px;
+  }
+
+  .stat-num{
+    font-family:'Fraunces', Georgia, 'Times New Roman', serif;
+    font-weight:600;
+    font-size:clamp(1.7rem, 5vw, 2.2rem);
+    color:var(--gold-deep);
+    margin:0 0 6px;
+    line-height:1.1;
+  }
+
+  .stat-label{
+    font-size:13px;
+    color:var(--slate);
+    line-height:1.4;
+    margin:0;
+  }
+
+  .stats-source{
+    font-size:12px;
+    font-style:italic;
+    color:var(--slate);
+    margin-top:24px;
+  }
+
   /* ---------- CLOSING ---------- */
 
   .closing{
@@ -385,11 +466,100 @@
     border-bottom-color:var(--gold);
   }
 
+  /* ---------- MID-PAGE CTA ---------- */
+
+  .mid-cta{
+    margin:56px 0;
+    padding:32px 28px;
+    background:var(--white);
+    border:1px solid var(--line);
+    border-radius:10px;
+    text-align:center;
+  }
+
+  .mid-cta p{
+    max-width:46ch;
+    margin:0 auto 18px;
+    color:var(--ink);
+  }
+
+  .mid-cta .cta-give-inline{
+    display:inline-block;
+    background:var(--gold);
+    color:var(--ink);
+    text-decoration:none;
+    font-weight:600;
+    font-size:15px;
+    padding:13px 26px;
+    border-radius:8px;
+  }
+
+  .mid-cta .cta-give-inline:hover{
+    background:#C79B24;
+  }
+
+  /* ---------- STICKY GIVE BAR ---------- */
+
+  .sticky-give{
+    position:fixed;
+    left:0;
+    right:0;
+    bottom:0;
+    z-index:50;
+    background:var(--ink);
+    padding:12px 20px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:16px;
+    box-shadow:0 -6px 24px rgba(0,0,0,0.18);
+    transform:translateY(100%);
+    opacity:0;
+    transition:transform 0.3s ease, opacity 0.3s ease;
+    pointer-events:none;
+  }
+
+  .sticky-give.show{
+    transform:translateY(0);
+    opacity:1;
+    pointer-events:auto;
+  }
+
+  .sticky-give span{
+    color:var(--white);
+    font-size:14px;
+    font-weight:500;
+  }
+
+  .sticky-give a{
+    flex-shrink:0;
+    display:inline-block;
+    background:var(--gold);
+    color:var(--ink);
+    text-decoration:none;
+    font-weight:600;
+    font-size:14px;
+    padding:11px 20px;
+    border-radius:7px;
+    white-space:nowrap;
+  }
+
+  .sticky-give a:hover{
+    background:#C79B24;
+  }
+
+  body{padding-bottom:86px;}
+
   @media (max-width:560px){
     .wrap{padding:0 20px;}
     .media-row{grid-template-columns:1fr;}
     .entry h2{margin-left:0;margin-top:14px;}
     .entry-head{flex-direction:column;align-items:flex-start;gap:6px;}
+    .sticky-give span{display:none;}
+    .sticky-give{padding:14px 20px;}
+    .mid-cta{padding:26px 20px;margin:44px 0;}
+    .stat-grid{grid-template-columns:1fr 1fr;gap:18px;}
+    .stat-panel{padding:28px 20px;}
   }
 
 </style>
@@ -457,6 +627,11 @@
       <p class="pull">It's grown past the wrestling team. Guys are coming in from the hallways just to join us.</p>
     </article>
 
+    <div class="mid-cta">
+      <p>Moments like this happen because people like you carry it in prayer and support. If you'd like to partner financially this season, here's the link.</p>
+      <a class="cta-give-inline" href="https://my.fca.org/?form=jeremywomack">Partner Financially</a>
+    </div>
+
     <!-- ENTRY 2: Friday Morning Bible Study, Sequoyah High -->
     <article class="entry">
       <div class="entry-head">
@@ -498,6 +673,70 @@
 
   </section>
 
+  <section class="stats">
+    <p class="stats-kicker">The Bigger Picture</p>
+    <h2>What FCA Is Doing Right Now</h2>
+    <p class="stats-intro">Here's a glimpse of how far this actually reaches, from the global stage down to right here in Georgia.</p>
+
+    <div class="stat-panel">
+      <div class="stat-group">
+        <p class="stat-group-label">Around The World</p>
+        <div class="stat-grid">
+          <div>
+            <p class="stat-num">115</p>
+            <p class="stat-label">countries reached through FCA International</p>
+          </div>
+          <div>
+            <p class="stat-num">36,662</p>
+            <p class="stat-label">coaches and athletes served internationally last year</p>
+          </div>
+          <div>
+            <p class="stat-num">1,706</p>
+            <p class="stat-label">international Huddles formed last year</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="stat-group">
+        <p class="stat-group-label">Across The United States</p>
+        <div class="stat-grid">
+          <div>
+            <p class="stat-num">43,065</p>
+            <p class="stat-label">athletes and coaches who made a faith decision through FCA last year</p>
+          </div>
+          <div>
+            <p class="stat-num">244,000+</p>
+            <p class="stat-label">Bibles put into athletes' hands in 2025 alone</p>
+          </div>
+          <div>
+            <p class="stat-num">71</p>
+            <p class="stat-label">years FCA has been reaching coaches and athletes, since 1954</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="stat-group">
+        <p class="stat-group-label">Right Here In Georgia</p>
+        <div class="stat-grid">
+          <div>
+            <p class="stat-num">70+</p>
+            <p class="stat-label">active Huddles running across East Georgia this spring alone</p>
+          </div>
+          <div>
+            <p class="stat-num">200+</p>
+            <p class="stat-label">coaches and athletes expected at East Georgia summer camps</p>
+          </div>
+          <div>
+            <p class="stat-num">160+</p>
+            <p class="stat-label">Bibles requested by local athletes in a single week</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <p class="stats-source">Figures from FCA's published international, national, and East Georgia ministry reports.</p>
+  </section>
+
   <section class="closing">
     <h2>Thank you for walking through this season with me.</h2>
     <p>None of this happens without people standing behind it in prayer and support. I wanted you to see exactly where that support has gone, into Tuesday mornings on the wrestling mat, into Friday mornings over Bibles and Chick-fil-A with Sequoyah's football players, and into men choosing to get stronger together in every sense of the word.</p>
@@ -520,6 +759,11 @@
   </div>
 </footer>
 
+<div class="sticky-give" id="stickyGive">
+  <span>Partner with this ministry.</span>
+  <a href="https://my.fca.org/?form=jeremywomack">Partner Financially</a>
+</div>
+
 <script>
 (function(){
   var player = document.getElementById('player');
@@ -536,6 +780,21 @@
     player.classList.remove('is-playing');
     video.currentTime = 0;
   });
+
+  var hero = document.querySelector('.video-hero');
+  var stickyGive = document.getElementById('stickyGive');
+  if(hero && stickyGive && 'IntersectionObserver' in window){
+    var observer = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){
+          stickyGive.classList.remove('show');
+        } else if(entry.boundingClientRect.top < 0){
+          stickyGive.classList.add('show');
+        }
+      });
+    }, { threshold: 0 });
+    observer.observe(hero);
+  }
 })();
 </script>
 
